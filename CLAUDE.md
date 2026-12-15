@@ -2,14 +2,17 @@
 
 ## Design
 
-- **A `##` section holds one design element.** Its heading names what it settles, and under it sits everything
-  the element needs and nothing else: the reasoning where it is not obvious, the exact configuration where one is
-  needed, and the pitfalls. A section stands alone, because repositories copy sections whole into their `DESIGN.md`;
-  it refers to another element only by its heading.
-- **Alternative paths to the same thing share one section.** Where there is more than one right way, each path is a
-  `###` under the common section, saying when it fits, so a reader sees they are choices and a repository adopts the
-  one that fits it. A difference between repositories whose reason is not known yet goes in `open-questions.md` until
-  it is.
+- **A design element is a section.** Its heading is a label naming the subject in a few words, never the rule
+  itself. The first sentence under it states the rule; the reasoning where it is not obvious, the exact configuration
+  where one is needed, and the pitfalls follow.
+- **Nest by what fits the information.** Group related sections under a parent at whatever depth reads best; no
+  heading level is reserved for a kind of content.
+- **A section stands alone.** It holds everything it needs and nothing else, and refers to another section only by
+  its heading. A repository copies it whole into its `DESIGN.md`, keeping only the `Option:` it adopts.
+- **Alternatives are headed `Option: <name>`.** Where there is more than one right way, the parent holds what every
+  option shares and says what is being chosen. Each option holds only what differs and says when it fits, in terms
+  that make sense without its siblings, since they are left out of the copy. A difference between repositories whose
+  reason is not known yet goes in `open-questions.md` until it is.
 - **Lean and DRY.** Each fact is written once, in the element it belongs to, in as few words as carry it.
 - **Never point outward.** No element names a repository, an app or a file that lives only in one, and none lists who
   follows it. What repositories do informs what is written here; it is not recorded here.
