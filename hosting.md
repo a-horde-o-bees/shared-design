@@ -33,9 +33,15 @@ An app moves from one Worker to two when it gains server-side data per user.
 
 ### No server-side data per user: one Worker
 
-Named after the app. A push to `main` deploys it, and every other branch gets a Preview at
-`<branch>-<worker>.<subdomain>.workers.dev` to try live before merging. A preview cannot spoil anyone's data,
-because there is none on a server, so a second Worker would add nothing.
+Named after the app. `main` deploys it, and every other branch gets its own Preview on the same Worker, at a stable
+`<branch>-<worker>.<subdomain>.workers.dev` that follows the branch's latest push, which the owner tries before
+merging. A preview cannot spoil anyone's data, because there is none on a server, so a second Worker would add
+nothing.
+
+Previews need `preview_urls = true` in `wrangler.toml` (see *How a Worker is reached*) and Preview builds turned on
+for the Worker: Settings → Builds → turn on builds for Preview branches, with the same build command as `main` and the
+Preview command `npx wrangler preview`. Cloudflare then posts each branch's Preview URL on its pull request. Without
+Preview builds, only `main` is ever built.
 
 ### Server-side data per user: two Workers
 

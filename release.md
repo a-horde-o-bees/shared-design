@@ -23,27 +23,36 @@ published:
 npm ci && npm test && npm run build
 ```
 
-## Work lands by pull request, merged automatically once checked against the latest base
+## Work lands by pull request, checked against the latest base
 
 Work happens on a branch. Before opening a pull request, the branch is brought up to the latest base and the checks
-run again on the final diff. The pull request is squash-merged with auto-merge turned on as it is opened: GitHub
-merges it once the required check passes on a branch that is up to date with its base. One that the base has moved
-past waits until it is updated and checked again.
+run again on the final diff. Pull requests are squash-merged with their title and description as the commit message,
+and can merge only once the required check has passed on a branch that is up to date with its base; one that the base
+has moved past is updated and checked again.
 
-A one-Worker repository's pull requests go into `main`. A two-Worker repository's go into `dev`, and `dev` is merged
-into `main` with a merge commit only at the owner's word; a fix merged straight to `main` is merged back into `dev`
-at once.
+### One Worker: into `main`, merged by the owner after trying the Preview
 
-These GitHub settings exist only in the dashboard, so the repository's README lists them and a check at session
-start warns when they differ:
+Merging into `main` deploys to the people using the app, so a pull request never merges itself. The owner tries the
+branch's Preview (see *One Worker or two*) and merges, or says to.
 
-| Where | Setting |
-|---|---|
-| General → Default branch | the branch pull requests go into |
-| General → Pull Requests | squash merging allowed, with the pull request title and description as the commit message |
-| General → Pull Requests | "Allow auto-merge" on; "Automatically delete head branches" on |
-| Rules → Rulesets, on that branch | restrict deletions, block force pushes, require the CI check with "Require branches to be up to date before merging" on |
-| Rules → Rulesets, on `main` (two Workers) | the same, plus a required pull request with zero approvals and only merge commits allowed |
+### Two Workers: into `dev`, merging itself; `dev` into `main` at the owner's word
+
+`dev` deploys only the test copy, so a pull request into it turns on auto-merge as it is opened and merges once
+checked. `dev` is merged into `main` with a merge commit only at the owner's word; a fix merged straight to `main` is
+merged back into `dev` at once.
+
+### GitHub settings
+
+They exist only in the dashboard, so the repository's README lists them and a check at session start warns when they
+differ.
+
+| Where | One Worker | Two Workers |
+|---|---|---|
+| General → Default branch | `main` | `dev` |
+| General → Pull Requests | squash merging with the pull request title and description as the message; "Automatically delete head branches" on | the same |
+| General → Pull Requests, "Allow auto-merge" | off | on |
+| Rules → Rulesets, on the default branch | restrict deletions, block force pushes, require a pull request with zero approvals, require the CI check with "Require branches to be up to date before merging" | the same, without requiring a pull request |
+| Rules → Rulesets, on `main` | (the default branch) | restrict deletions, block force pushes, require a pull request with zero approvals and only merge commits, require the CI check |
 
 Auto-merge needs a required check: with none, GitHub has nothing to wait for and merges at once. Rulesets name their
 branch rather than "default branch".
