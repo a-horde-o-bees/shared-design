@@ -6,7 +6,9 @@ Its name run together with no dashes, matching ahordeobees.com, and easier to sa
 place for saved settings, one asset-links file and one link to share. A two-Worker app's test copy is at
 `dev.<appname>.ahordeobees.com`.
 
-## An app is reached through a Custom Domain named in `wrangler.toml`
+## How a Worker is reached: a Custom Domain or workers.dev
+
+### An app: a Custom Domain named in `wrangler.toml`
 
 ```toml
 routes = [{ pattern = "<appname>.ahordeobees.com", custom_domain = true }]
@@ -19,9 +21,11 @@ connects to the Worker directly, so the workers.dev address is off. Previews liv
 them off with `workers_dev` unless `preview_urls = true`. `routes` is the whole list: a deploy removes any Custom
 Domain not named there.
 
-A Worker not offered to people (an experiment, a tool only the developer uses) sets `workers_dev = true` and no
-`routes` instead. An app never uses workers.dev: the address carries the account's dashes, is not the brand, and
-cannot change without changing every installed Android package.
+### A Worker not offered to people: workers.dev
+
+An experiment or a tool only the developer uses sets `workers_dev = true` and no `routes`, and is reached at
+`<worker>.a-horde-o-bees.workers.dev` with nothing to set up. An app never uses it: the address carries the
+account's dashes, is not the brand, and cannot change without changing every installed Android package.
 
 ## Changing an app's address needs a new Android package in the same push
 

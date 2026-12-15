@@ -29,16 +29,20 @@ about later pushes: the sign is a Worker whose only build is the first one.
 
 ## One Worker or two: decided by data kept per user on a server
 
-**No server-side data per user: one Worker**, named after the app. A push to `main` deploys it, and every other branch
-gets a Preview at `<branch>-<worker>.<subdomain>.workers.dev` to try live before merging. A preview cannot spoil
-anyone's data, because there is none on a server, so a second Worker would add nothing.
-
-**Server-side data per user: two Workers**, `<app>-dev` deployed from a `dev` branch and `<app>-prod` from `main`,
-each with its own database and its own address (`dev.<appname>.ahordeobees.com` and `<appname>.ahordeobees.com`), so
-testing never touches real users' data. Every wrangler command names `--env dev` or `--env prod`. Each build runs
-typecheck, tests and build, applies database migrations, then deploys its environment.
-
 An app moves from one Worker to two when it gains server-side data per user.
+
+### No server-side data per user: one Worker
+
+Named after the app. A push to `main` deploys it, and every other branch gets a Preview at
+`<branch>-<worker>.<subdomain>.workers.dev` to try live before merging. A preview cannot spoil anyone's data,
+because there is none on a server, so a second Worker would add nothing.
+
+### Server-side data per user: two Workers
+
+`<app>-dev` deployed from a `dev` branch and `<app>-prod` from `main`, each with its own database and its own
+address (`dev.<appname>.ahordeobees.com` and `<appname>.ahordeobees.com`), so testing never touches real users'
+data. Every wrangler command names `--env dev` or `--env prod`. Each build runs typecheck, tests and build, applies
+database migrations, then deploys its environment.
 
 ## Previews never publish asset links
 
