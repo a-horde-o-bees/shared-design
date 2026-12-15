@@ -26,12 +26,14 @@ What the two moves of Time Alive and Hourglass Timer showed (detail in each app'
 
 - **An installed Android package is tied to the address it was built for.** Moving the web app means a new Android
   package that opens the new address, and old packages keep opening the old one until people update.
-- **Keep the old address answering where old packages open it.** Both apps keep their first address,
-  `<worker>.a-horde-o-bees.workers.dev`, with `workers_dev = true` in `wrangler.toml` (Wrangler turns it off once
-  `routes` are set unless told otherwise), because the oldest packages open it. Both addresses serve the same files
-  and the same asset-links file.
+- **The old addresses are dropped, not kept.** The owner decided on 2026-12-15 that an app answers only at its
+  `<appname>.ahordeobees.com` address. Time Alive and Hourglass Timer dropped both earlier addresses, the dashed
+  custom domains and `<worker>.a-horde-o-bees.workers.dev`: `wrangler.toml` names only the new Custom Domain and sets
+  `workers_dev = false`. Packages that open an old address (Time Alive up to 1.6.5, Hourglass Timer up to 1.0.6)
+  stop loading until they are updated from Play. Acceptable because no app had a public release yet; after a public
+  release, a move would need the old address kept or redirected, which is not decided.
 - **Data saved in the browser belongs to one address.** Settings saved at an old address do not appear at the new
   one. That is acceptable only while no one depends on it (both moves happened before any public release).
-- The intermediate dashed addresses (`time-alive.ahordeobees.com`, `hourglass-timer.ahordeobees.com`) were dropped,
-  not kept; the READMEs say packages that open them stop loading until updated from Play. See
-  [`open-questions.md`](open-questions.md).
+- **Removing a Custom Domain from `routes` removes it from Cloudflare on the next deploy.** Wrangler replaces the
+  Worker's set of Custom Domains with the ones listed, so dropping an address needs no step outside the repository,
+  and keeping one means keeping it listed.

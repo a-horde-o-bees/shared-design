@@ -31,6 +31,10 @@ The question is: **does the app keep data per user on a server?**
 - **Would change if:** the app gains server-side per-user state; it then moves to two Workers (below).
 - **Apps:** Time Alive, Hourglass Timer, Vector Tracer, the developer site.
 
+**Previews stay on with `workers_dev = false`.** An app that answers only at its Custom Domain sets
+`workers_dev = false` and `preview_urls = true` in `wrangler.toml`; without the second, Wrangler follows
+`workers_dev` and turns the previews off. Time Alive and Hourglass Timer do this.
+
 **Previews never publish asset links.** A Worker's `[vars]` are not given to previews; they read
 `[previews.vars]`, which Time Alive and Hourglass Timer leave empty on purpose, so a preview at another address is
 never tied to the Play app.
