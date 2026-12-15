@@ -6,10 +6,10 @@
 
 - **`CLAUDE.md` holds a `## Design` section**: the rules specific to this repository and the workflows every agent
   must follow without skipping. It is the only place those are written.
-- **`DESIGN.md` is composed, never written.** It is the repository's own `## Design` section followed by the
-  parts of shared-design that apply to the repository, copied under their own headings. It says nothing of its own. A reader sees everything that shapes the
-  repository in one place without piecing it together from elsewhere. Its first lines name what it was composed
-  from:
+- **`DESIGN.md` is composed, never written.** It is the repository's own `## Design` section followed by the parts
+  of shared-design that apply to the repository, copied under their own headings. It says nothing of its own. A
+  reader sees everything that shapes the repository in one place without piecing it together from elsewhere. Its
+  first lines name what it was composed from:
 
   ```markdown
   # Design
