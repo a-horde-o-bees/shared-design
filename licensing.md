@@ -8,9 +8,9 @@
   that they may, and it is the licence Time Alive and Hourglass Timer already had.
 - **Would change if:** a repository bundles code whose licence does not allow MIT for the whole, or a repository is
   made private.
-- **Apps:** Time Alive, Hourglass Timer, shared-decisions. Vector Tracer and the developer site: a `LICENSE` is on
-  the branch `claude/shared-decisions` in each, waiting to be merged. mind-meld and imminent-peril: not checked
-  (their repositories were not in the session).
+- **Apps:** Time Alive, Hourglass Timer, Vector Tracer, the developer site, shared-decisions (Vector Tracer and the
+  developer site got theirs on 2026-12-15). mind-meld and imminent-peril: not checked (their repositories were not in
+  the session).
 
 Where a repository's files are served as a website, keep `LICENSE` out of what is published (the developer site
 lists it in `.assetsignore`; Time Alive, Hourglass Timer and Vector Tracer serve only `public/` or `dist/`).
