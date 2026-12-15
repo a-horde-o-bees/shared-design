@@ -1,12 +1,14 @@
 # Working in this repository
 
-This repository records the architecture decisions shared by every A Horde O Bees app. Read `README.md` first.
+This repository holds the rules for how A Horde O Bees apps are built. Read `README.md` first.
 
-- Write only the current or target state, as a guide for the apps to shape themselves to. No history and no wording
-  that refers to an earlier state ("was moved", "no longer", "until 2026-12-15", "already had"); this is not a log.
-  Comparing a choice with the alternatives considered is fine. Git history keeps how things used to be.
-- Each decision states its **Choice**, **Why**, **Would change if** and **Apps**. Keep that shape.
-- Record only what was decided or what an app's repository shows. Anything unsettled goes in `open-questions.md`.
-- When a decision changes, update its **Apps** line and name, in the commit message, every app that now needs a
-  change. An app that has not caught up is listed as not yet following it.
-- Keep detail (how a workflow runs, which file does what) in the app repositories and link to it from here.
+- Each rule is a bullet whose bold first sentence states it, followed by what it needs and, where it is not obvious,
+  why. A rule is referred to by its first sentence.
+- Rules are general. They never list which apps follow them, how far each app has got, or which files in an app carry
+  them out; that belongs in the apps' own repositories.
+- Rules state the current or target state only. No history and no wording that refers to an earlier state ("was
+  moved", "no longer", "until"); git history keeps how things used to be. Comparing a rule with the alternatives is
+  fine.
+- A rule records how the owner builds things. Anything not settled goes in `open-questions.md`, never in a rule. No
+  rule is added, removed or reworded without the owner confirming it.
+- When a rule changes, the commit message names the apps that now need a change.
