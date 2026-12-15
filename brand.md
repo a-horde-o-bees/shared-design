@@ -30,4 +30,4 @@ no card yet.
 - **Why:** The owner wants their name associated with A Horde O Bees without making it or their email easy to scrape
   and spam.
 - **Would change if:** not recorded.
-- **Apps:** all. One early commit in time-alive's history names the owner; history is not rewritten for it.
+- **Apps:** all. Git history is not rewritten to remove the owner's name from existing commits.

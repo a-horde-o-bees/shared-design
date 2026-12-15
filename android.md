@@ -1,7 +1,7 @@
 # Android
 
-Detail for every point here is in `packaging/android-twa/README.md` of Time Alive, which was the first app taken
-through this route; its section "Starting another app from this one" lists what is handled by the files and the
+Detail for every point here is in `packaging/android-twa/README.md` of Time Alive, the reference app for this
+route; its section "Starting another app from this one" lists what is handled by the files and the
 steps done once per app.
 
 ## A Trusted Web Activity around the live web app
@@ -35,8 +35,9 @@ Worth knowing before designing anything:
   publishes `/.well-known/assetlinks.json` from `ANDROID_PACKAGE` and `ANDROID_FINGERPRINTS` in `wrangler.toml`:
   Play's app-signing fingerprint first, then the upload key's. Play's fingerprint is taken from Play itself (the
   listing workflow run by hand with **certs** ticked), not copied from Play Console.
-- **Why:** Without the right fingerprint the installed app shows an address bar. Copying it from Play Console once
-  gave the wrong certificate, and Google's link checker did not catch it.
+- **Why:** Without the right fingerprint the installed app shows an address bar. Play Console shows more than one
+  certificate and the one that looks right need not be the signing one, and Google's link checker only confirms that
+  a fingerprint is listed, not that it is the right one.
 - **Would change if:** not recorded.
 - **Apps:** Time Alive, Hourglass Timer.
 

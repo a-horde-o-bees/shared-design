@@ -11,5 +11,8 @@ For the owner. Move an answer into its area's file once decided.
    (attach the repositories to a session to do so)? What is imminent-peril's address? Do they have an MIT `LICENSE` (see [`licensing.md`](licensing.md))?
 4. **The developer site's tagline check** reads only Time Alive and Hourglass Timer. Add each new app as it gets a
    store listing?
-5. **Package id prefix** for new apps: keep `io.github.ahordeobees.<appname>`, or move to `com.ahordeobees.<appname>`
+5. **Changing the address of an app with public users.** Keep the old address listed in `routes` so installed
+   Android packages keep working (it serves the same files and asset-links file), and for how long, or drop it as
+   with any other address (see [`domains.md`](domains.md))?
+6. **Package id prefix** for new apps: keep `io.github.ahordeobees.<appname>`, or move to `com.ahordeobees.<appname>`
    now that the domain exists? Existing ids cannot change.
