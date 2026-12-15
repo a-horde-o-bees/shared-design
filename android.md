@@ -9,10 +9,10 @@ changes: name, icon, colours, splash screen, native code, or Play's yearly rise 
 changes reach installed apps on their own.
 
 Design for what a TWA shares and what it does not. The installed app shares its storage with Chrome for that address,
-and uninstalling it does not clear it. A web change shows on the second launch after a deploy, since the first shows
-the saved copy. A widget cannot read anything the web app saved, and can redraw on the minute only if the user grants
-Alarms & reminders. A home screen moves a widget's pictures by counting, not by the clock, so nothing on a widget
-should need to stay in step second by second.
+and uninstalling it does not clear it. A web change shows on the next launch after a deploy (see *An app opens
+offline and shows a deploy on the next launch*). A widget cannot read anything the web app saved, and can redraw on
+the minute only if the user grants Alarms & reminders. A home screen moves a widget's pictures by counting, not by
+the clock, so nothing on a widget should need to stay in step second by second.
 
 ## Native code lives outside the generated project and is copied in
 
@@ -21,10 +21,10 @@ should need to stay in step second by second.
 `twa-manifest.json` was edited without regenerating the project (its SHA-1 is kept in `manifest-checksum.txt`).
 Native code is tested in a simulated Android (Robolectric), built from its real layouts.
 
-## Package ids are `io.github.ahordeobees.<appname>`
+## Package ids are `com.ahordeobees.<appname>`
 
-Reversed-domain on the address GitHub reserves for the account, with no dashes because ids allow none. An id is
-permanent once published.
+Reversed-domain on the brand's own domain, with no dashes because ids allow none. An id is permanent once published:
+a package under another id keeps it, and moving it means a new app on Play.
 
 ## One upload key signs every app, and Play signs what people install
 
@@ -52,12 +52,11 @@ certificate with the live asset links and warns on a mismatch.
 
 ## The version in the app's About section is the Android package's
 
-A static app cannot read the package's version, so it carries the number itself, and CI fails on any branch where the
-two differ.
+The build writes the version from `twa-manifest.json` into the About section, so there is one number to raise.
 
 ## A push to `main` that changes the package carries a new version
 
-Raise `appVersion` and `appVersionCode` in `twa-manifest.json`, set the same version in the About section, run
+Raise `appVersion` and `appVersionCode` in `twa-manifest.json`, run
 `bubblewrap update` and `widget/apply.sh`, build once to check, and commit it all in one push. The release workflow
 asks Play which version codes it has: a push without a new code fails loudly instead of leaving phones on the old
 package; a run started by hand just stops.

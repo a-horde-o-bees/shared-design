@@ -41,7 +41,8 @@ because there is none on a server, so a second Worker would add nothing.
 
 `<app>-dev` deployed from a `dev` branch and `<app>-prod` from `main`, each with its own database and its own
 address (`dev.<appname>.ahordeobees.com` and `<appname>.ahordeobees.com`), so testing never touches real users'
-data. Every wrangler command names `--env dev` or `--env prod`. Each build runs typecheck, tests and build, applies
+data. Every wrangler command names `--env dev` or `--env prod`. Preview builds are off, since the preview command
+names no environment; branches get CI only. Each build runs typecheck, tests and build, applies
 database migrations, then deploys its environment.
 
 ## Previews never publish asset links

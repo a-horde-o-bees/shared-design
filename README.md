@@ -14,8 +14,9 @@ change or shows why the element needs refining.
 | [`platforms.md`](platforms.md) | Where an app is offered |
 | [`hosting.md`](hosting.md) | Cloudflare Workers, one Worker or two |
 | [`domains.md`](domains.md) | An app's address, how a Worker is reached, changing an address |
-| [`release.md`](release.md) | `main` as the release, tests, checks around a merge |
+| [`release.md`](release.md) | Build and tests, landing work by pull request, checks around a merge |
 | [`android.md`](android.md) | The Play package around the web app |
+| [`ui.md`](ui.md) | Look, settings, motion, offline |
 | [`privacy.md`](privacy.md) | What an app sends and stores |
 | [`brand.md`](brand.md) | The brand, the developer site, personal details |
 | [`licensing.md`](licensing.md) | Licences and notices |

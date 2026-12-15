@@ -27,6 +27,11 @@ An experiment or a tool only the developer uses sets `workers_dev = true` and no
 `<worker>.a-horde-o-bees.workers.dev` with nothing to set up. An app never uses it: the address carries the
 account's dashes, is not the brand, and cannot change without changing every installed Android package.
 
+## An app reaches people only at its own address
+
+Before an app has its `<appname>.ahordeobees.com` address it has no users, and anything saved at an earlier address
+is expendable test data. An address it leaves is dropped, not kept.
+
 ## Changing an app's address needs a new Android package in the same push
 
 An installed package is tied to the address it was built for, through its host and its asset links. The new address
