@@ -12,6 +12,10 @@
   developer site got theirs on 2026-12-15). mind-meld and imminent-peril: not checked (their repositories were not in
   the session).
 
+The copyright line reads `Copyright (c) <year> A Horde O Bees` in every `LICENSE`. The owner wants their name
+associated with A Horde O Bees (it is on their GitHub profile) but not repeated in files where it is easy to scrape;
+Time Alive's licence named them until 2026-12-15.
+
 Where a repository's files are served as a website, keep `LICENSE` out of what is published (the developer site
 lists it in `.assetsignore`; Time Alive, Hourglass Timer and Vector Tracer serve only `public/` or `dist/`).
 
