@@ -1,21 +1,20 @@
 # Interface
 
-## The layout follows the screen
+## All interfaces support Light and Dark modes
 
-One column on a phone, a wider column on a tablet, and on a phone turned sideways the controls sit beside the
-picture.
+If providing a control, use the following arrangement:
 
-## Appearance is Auto, Light or Dark
+Appearance: [Auto, Light, Dark]
 
-Auto, the default, follows the device (`prefers-color-scheme`).
+Auto by default. 
 
-## Grey, with one colour
+## Everything grayscale with one accent colour when needed
 
-Everything is grey except what is happening now, which takes the now colour. There are eight, in spectrum order, red
-by default: the colour of an alert, and the one that stands out most. Each has a light and a dark version, the most
-vivid colour of its hue at a brightness that stands out from that background, reaching a contrast of at least 3 : 1;
-yellow on light stops at a gold (2.4 : 1), since a darker yellow turns mustard. A single colour picked freely cannot
-suit both backgrounds, which is why the choice is from this table:
+If providing a control, use the following arrangement:
+
+"Colour" [<eight colours in spectrum order>]
+
+Red by default. Each has a light and a dark version, the most vivid colour of its hue at a brightness that stands out from that background. Target contrast is at least 3 : 1; yellow on light stops at a gold (2.4 : 1), since a darker yellow turns mustard. A single colour picked freely cannot suit both backgrounds, so the choice is limited to this set:
 
 | Colour | Light | Dark |
 |---|---|---|
@@ -28,24 +27,34 @@ suit both backgrounds, which is why the choice is from this table:
 | Violet | `#8A38FF` | `#A37AFF` |
 | Pink | `#F50088` | `#FF4298` |
 
-## One typeface for everything
+## One typeface for all text and numbers
 
-The Typeface setting changes every word and number together. It is a family (Roboto, Source or Noto) and a style
-(sans serif, serif or mono), nine faces: Roboto, Roboto Serif, Roboto Mono; Source Sans 3, Source Serif 4, Source Code
-Pro; Noto Sans, Noto Serif, Noto Sans Mono. Roboto is the default, so an app reads like a standard Android app. All
-nine are served with the app, and a browser fetches only the default and the one in use.
+If providing a control, use the following arrangement:
+
+Typeface: Family: [Roboto, Source, Noto] Style: [Sans serif, Serif, Mono]
+
+Roboto is the default, so an app reads like a standard Android app. All nine are served with the app, and a browser fetches only the default and the one in use. (does this need to fetch the default, or only the one in use?). The combination of selections correlates to one of the following:
+
+(rearrange the fonts into a matrix of resulting font) Roboto, Roboto Serif, Roboto Mono; Source Sans 3, Source Serif 4, Source Code Pro; Noto Sans, Noto Serif, Noto Sans Mono. 
 
 ## Motion follows the device until the user chooses
 
-The Motion setting starts out matching the device's reduce-motion setting (`prefers-reduced-motion`) and Full or
-Reduced overrides it either way. Reduced means no zooming, sliding or blinking: a change shows at once or fades.
+If the app has animations, provide the following control: 
 
-## Settings are in the ⋯ menu
+Motion: [Auto, Full, Reduced]
 
-Controls sit beside their label when there is room and drop to the next line, still against the right edge, when there
-is not; controls that step through values move left and right. Reset to Defaults returns every setting to a fresh
-install's and keeps what the user made. An About section at the bottom shows the version and links to the privacy
-policy.
+Match the device's reduce-motion setting (`prefers-reduced-motion`) by default. Reduced means no zooming, sliding or blinking: a change shows at once or fades.
+
+## Settings are in the ⋯ menu in the upper right corner
+
+(should the following be subsections of the settings menu? Should settings menu be moved up instead since much of this falls under it?)
+
+Controls stay against the right-edge of their container, and sit across their label when there is room or drop to the next line, still against the right edge, when there
+is not. Controls that step through values move left and right so scrolling up and down doesn't change values.
+
+If there are any controls, the menu contains a "Reset to Defaults" control to returns every setting to factory defaults. 
+
+An About section at the bottom shows the version and links to the privacy policy.
 
 ## Numbers are typed on the number pad
 
@@ -57,7 +66,7 @@ that cannot exist is refused with a message.
 
 Screen readers get the picture's meaning in a sentence, refreshed as it changes.
 
-## An app opens offline and shows a deploy on the next launch
+## An app opens offline and shows a deploy on the next launch (is this actually UI?)
 
 A service worker saves the app on install. Opening the app asks the network first and waits up to three seconds
 before answering from the saved copy, so a deploy shows on the very next launch; everything else is answered from the
