@@ -38,10 +38,16 @@ Named after the app. `main` deploys it, and every other branch gets its own Prev
 merging. A preview cannot spoil anyone's data, because there is none on a server, so a second Worker would add
 nothing.
 
-Previews need `preview_urls = true` in `wrangler.toml` (see *How a Worker is reached*) and Preview builds turned on
-for the Worker: Settings → Builds → turn on builds for Preview branches, with the same build command as `main` and the
-Preview command `npx wrangler preview`. Cloudflare then posts each branch's Preview URL on its pull request. Without
-Preview builds, only `main` is ever built.
+Previews need three things. In `wrangler.toml`, `preview_urls = true` (see *How a Worker is reached*) and a
+`[previews]` block, which `npx wrangler preview` refuses to run without, even when it is empty:
+
+```toml
+[previews]
+```
+
+And in Workers Builds, Previews turned on (Settings → Builds), with the same build command as `main` and the deploy
+command `npx wrangler preview`. `preview_urls` takes effect when `main` deploys, so a Preview built before that has no
+URL. Cloudflare posts each branch's Preview URL on its pull request. Without Previews, only `main` is ever built.
 
 ### Server-side data per user: two Workers
 
