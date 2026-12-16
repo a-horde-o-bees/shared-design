@@ -27,6 +27,42 @@ An experiment or a tool only the developer uses sets `workers_dev = true` and no
 `<worker>.a-horde-o-bees.workers.dev` with nothing to set up. An app never uses it: the address carries the
 account's dashes, is not the brand, and cannot change without changing every installed Android package.
 
+## Dev sites are kept out of search engines
+
+A dev site is an address for testing rather than for people: a two-Worker app's `dev.<appname>.ahordeobees.com`
+and its dev Worker's workers.dev address, and a Worker not offered to people. Its pages compete with the app's in search results
+and can be found by people who were never meant to use them.
+
+### Anyone with the link may open it: `X-Robots-Tag: noindex`
+
+Cloudflare adds the header by itself to workers.dev Preview URLs, so branch Previews need nothing. It adds it nowhere
+else: not to a Worker's own workers.dev address and not to a Custom Domain. A `_headers` file in the assets directory
+adds it to static files. It is not served itself, and it does not apply to responses from a Worker script, which sets
+the header itself.
+
+When every address the Worker answers on is a dev site:
+
+```txt
+/*
+  X-Robots-Tag: noindex
+```
+
+When one build serves both the dev and the prod Worker, the rule names each dev host, so prod stays indexed. A host
+added to the dev Worker is added here too:
+
+```txt
+https://dev.<appname>.ahordeobees.com/*
+  X-Robots-Tag: noindex
+
+https://<app>-dev.a-horde-o-bees.workers.dev/*
+  X-Robots-Tag: noindex
+```
+
+### Only the owner may open it: Cloudflare Access
+
+Access keeps both people and crawlers out. It is set up in the dashboard, and anything that opens the site without
+signing in, such as a session checking a deploy, is refused too.
+
 ## An app reaches people only at its own address
 
 Before an app has its `<appname>.ahordeobees.com` address it has no users, and anything saved at an earlier address
