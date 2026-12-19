@@ -13,13 +13,13 @@ adopts the change or shows why the element needs refining.
 | [`universal.md`](universal.md) | What every repository copies in: uncertainty |
 | [`repository.md`](repository.md) | Where a repository's design is written, adopting a section, alignment review |
 | [`platforms.md`](platforms.md) | Where an app is offered |
-| [`hosting.md`](hosting.md) | Cloudflare Workers, one Worker or two, offline |
-| [`domains.md`](domains.md) | An app's address, how a Worker is reached, dev sites and search engines, changing an address |
-| [`release.md`](release.md) | Build and tests, landing work, GitHub settings, checks around a merge |
+| [`hosting.md`](hosting.md) | The Worker, Workers Builds, one Worker or two, preview variables, offline |
+| [`domains.md`](domains.md) | An app's address, how a Worker is reached, dev sites and search engines, earlier addresses, changing an address |
+| [`release.md`](release.md) | The deploying branch, build and tests, tests before a release, landing work, checks around a merge |
 | [`android.md`](android.md) | The Play package around the web app |
 | [`ui.md`](ui.md) | Light and dark, the settings menu, number entry, screen readers |
 | [`privacy.md`](privacy.md) | What an app sends and stores |
-| [`brand.md`](brand.md) | The brand, the developer site, personal details |
-| [`licensing.md`](licensing.md) | Licences and notices |
+| [`brand.md`](brand.md) | The brand, the developer site, taglines, who is named |
+| [`licensing.md`](licensing.md) | The licence, bundled code |
 | [`shared-code.md`](shared-code.md) | Code copied between repositories |
 | [`open-questions.md`](open-questions.md) | What is unclear, and differences between repositories not yet explained |

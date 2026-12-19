@@ -1,19 +1,30 @@
 # Release
 
-## Whatever is on the deploying branch is what people should have
+## The deploying branch
+
+Whatever is on the deploying branch is what people should have.
 
 Each part of a repository has its own route out (the site, the Play listing, the Android package), and a push to the
 branch that deploys starts whichever routes its files belong to; there is no separate release step. With one version
 of the code that branch is `main`; with a dev and a prod version, `dev` deploys the test copy and `main` deploys what
 people use (see *One Worker or two*).
 
-## Every code repository has a build step and tests
+## Build and tests
+
+Every code repository has a build step and tests.
+
+**Applying:** the session adds the `build` and `test` scripts to `package.json`.
 
 The build turns the sources into what is deployed, so a repository with no build step of its own still has
 `npm run build`, writing its output to `dist/`, and `npm test`. The build is also where values that would otherwise be
 kept in step by hand are written in, such as the version shown in the app.
 
-## Tests gate a release twice
+## Tests before a release
+
+Tests gate a release twice.
+
+**Applying:** the session adds the CI workflow; the owner enters the build command in Workers Builds and requires the
+CI job in the ruleset (see *GitHub settings*).
 
 CI runs the tests and the build on every push to every branch and on every pull request, as one job whose name is the
 required status check. The Cloudflare build command runs them again before deploying, so a failing branch is never
@@ -107,7 +118,12 @@ and the session reads them at session start and says where they differ.
 Auto-merge needs a required check: with none, GitHub has nothing to wait for and merges at once. Rulesets name their
 branch rather than "default branch".
 
-## A change is checked before and after it is merged
+## Checks around a merge
+
+A change is checked before it is merged and again after.
+
+**Applying:** in a repository with code, the session copies this section in full into the repository's `CLAUDE.md`,
+under `### Checks around a merge` in `## Shared design`.
 
 Before: in a browser, on the branch preview where there is one, and native Android code in a simulated Android
 (Robolectric), with a real phone as the last check. What was checked which way is said. After: the live site shows
