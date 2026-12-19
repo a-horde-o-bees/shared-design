@@ -1,6 +1,13 @@
 # Android
 
-## The Play package is a Trusted Web Activity around the live site
+The Google Play package of an app.
+
+**Applying:** the session puts in place the files each adopted section names. A section says where the owner acts
+instead, in Play Console or in the repository's GitHub settings, which a session cannot reach.
+
+## The Play package
+
+The Play package is a Trusted Web Activity around the live site.
 
 Built with Bubblewrap from `packaging/android-twa/twa-manifest.json`; the generated project is committed there, so a
 build is `bubblewrap build` (after `bubblewrap update --skipVersionUpgrade` when the manifest changed). Minimum
@@ -9,37 +16,47 @@ changes: name, icon, colours, splash screen, native code, or Play's yearly rise 
 changes reach installed apps on their own.
 
 Design for what a TWA shares and what it does not. The installed app shares its storage with Chrome for that address,
-and uninstalling it does not clear it. A web change shows on the next launch after a deploy (see *An app opens
-offline and shows a deploy on the next launch*). A widget cannot read anything the web app saved, and can redraw on
-the minute only if the user grants Alarms & reminders. A home screen moves a widget's pictures by counting, not by
-the clock, so nothing on a widget should need to stay in step second by second.
+and uninstalling it does not clear it. A web change shows on the next launch after a deploy (see *Offline*). A widget
+cannot read anything the web app saved, and can redraw on the minute only if the user grants Alarms & reminders. A
+home screen moves a widget's pictures by counting, not by the clock, so nothing on a widget should need to stay in
+step second by second.
 
-## Native code lives outside the generated project and is copied in
+## Native code
+
+Native code lives outside the generated project and is copied in.
 
 `bubblewrap update` deletes `app/`, so widgets and other native code live in `packaging/android-twa/widget/` and
 `widget/apply.sh` copies them in. CI fails if the copies differ, if `apply.sh` changes committed files, or if
 `twa-manifest.json` was edited without regenerating the project (its SHA-1 is kept in `manifest-checksum.txt`).
 Native code is tested in a simulated Android (Robolectric), built from its real layouts.
 
-## Package ids are `com.ahordeobees.<appname>`
+## Package ids
+
+A package id is `com.ahordeobees.<appname>`.
 
 Reversed-domain on the brand's own domain, with no dashes because ids allow none. An id is permanent once published:
 a package under another id keeps it, and moving it means a new app on Play.
 
-## One upload key signs every app, and Play signs what people install
+## Signing
+
+One upload key signs every app, and Play signs what people install.
+
+**Applying:** the owner keeps the keystore and its password; a session never holds either.
 
 Play App Signing holds the key installed apps are signed with; the upload key (`android.keystore`, alias `android`)
 only proves an upload is the developer's. It is never committed, and kept privately with its password; Play support
 can replace it if lost. GitHub secrets cannot be read back, so they are not a backup of it.
 
-## The Worker publishes the asset links from two variables
+## Asset links
+
+The Worker publishes the asset links from two variables.
 
 Chrome hides the address bar only if the site publishes `/.well-known/assetlinks.json` naming the app. The Worker
 builds it from:
 
 ```toml
 [vars]
-ANDROID_PACKAGE = "io.github.ahordeobees.<appname>"
+ANDROID_PACKAGE = "com.ahordeobees.<appname>"
 ANDROID_FINGERPRINTS = "<Play app-signing SHA-256>,<upload key SHA-256>"
 ```
 
@@ -50,18 +67,27 @@ link checker only confirms a fingerprint is listed, not that it is the right one
 Google's link cache; if the address bar stays, clear Chrome's storage for the site. Every release run compares Play's
 certificate with the live asset links and warns on a mismatch.
 
-## The version in the app's About section is the Android package's
+## The version shown
 
-The build writes the version from `twa-manifest.json` into the About section, so there is one number to raise.
+The version in the app's About section is the Android package's.
 
-## A push to `main` that changes the package carries a new version
+The build writes the version from `twa-manifest.json` into the About section, so there is one number to raise. Where
+there is no build, a check compares the two.
+
+## Package versions
+
+A push to `main` that changes the package carries a new version.
 
 Raise `appVersion` and `appVersionCode` in `twa-manifest.json`, run
 `bubblewrap update` and `widget/apply.sh`, build once to check, and commit it all in one push. The release workflow
 asks Play which version codes it has: a push without a new code fails loudly instead of leaving phones on the old
 package; a run started by hand just stops.
 
-## The pipeline uploads to internal testing; promotion is by hand
+## The release pipeline
+
+The pipeline uploads to internal testing, and promotion is by hand.
+
+**Applying:** the session adds `android-release.yml`; the owner promotes each bundle in Play Console.
 
 On a push to `main` that touches `packaging/android-twa/` (READMEs aside), `android-release.yml` builds the bundle,
 signs it with the upload key, uploads it to the internal testing track, and keeps the signed bundle with the run for
@@ -73,9 +99,13 @@ The Play calls are one script with no dependencies, so the Play credentials are 
 retries a step up to five times when the other Play workflow deletes its edit, and falls back to a draft release, and
 says so, while the app has not passed its first review.
 
-## Setting up the Play pipeline, once per app
+## Setting up the Play pipeline
 
-1. Give Cloudflare's GitHub app access to the repository (see *Workers Builds deploys from the GitHub repository*).
+The Play pipeline is set up once per app.
+
+**Applying:** the owner does steps 1 to 4, and the session does step 5.
+
+1. Give Cloudflare's GitHub app access to the repository (see *Workers Builds*).
 2. Create the app in Play Console and upload the first bundle by hand to internal testing; the API refuses an app
    that has never had an upload.
 3. Invite the service account (Play Console → Users and permissions) with **Release apps to testing tracks** and
@@ -90,18 +120,27 @@ says so, while the app has not passed its first review.
    | `ANDROID_KEYSTORE_PASSWORD` | The keystore password (the key password is the same) |
    | `PLAY_SERVICE_ACCOUNT_JSON` | The service account's JSON key |
 
-5. Put Play's signing fingerprint in `wrangler.toml` (see *The Worker publishes the asset links from two variables*).
+5. Put Play's signing fingerprint in `wrangler.toml` (see *Asset links*).
 
 The service account is a Google Cloud service account with no Cloud roles, in a project with the **Google Play
 Android Developer API** enabled, one for every app.
 
-## Every app has a closed test and a Google Group for its testers
+## Testers
+
+Every app has a closed test and a Google Group for its testers.
+
+**Applying:** the owner creates both and applies for production access.
 
 The Play account is personal and opened after November 2023, so production access needs 12 testers opted in to a
 closed test for 14 days in a row, applied for once per app. New releases do not restart the count; a tester leaving
 does. Closed testing releases are reviewed by Google.
 
-## The store listing lives in the repository
+## The store listing
+
+The store listing lives in the repository.
+
+**Applying:** the session keeps the files and adds `play-listing.yml`; the owner enters by hand what the API cannot
+set.
 
 Text and images in `packaging/store/`, sent to Play by `play-listing.yml` when they change on `main`; what the API
 cannot set is written in `packaging/store/listing.md` and entered by hand. When Play refuses a listing, the workflow's
@@ -116,13 +155,17 @@ cannot set is written in `packaging/store/listing.md` and entered by hand. When 
 | Privacy policy | `https://<appname>.ahordeobees.com/privacy` |
 | Data safety | Nothing collected or shared |
 
-## Money comes only from a tip jar through Play's billing
+## Money
+
+Money comes only from a tip jar through Play's billing.
 
 Fixed amounts that unlock nothing: every feature stays free, with no paid extras and no links to donation pages
 outside Play, which Play has made apps remove. It waits for production access, needs a payments profile, and makes
 the listing declare in-app purchases.
 
-## Building the package in a Claude cloud session
+## Building in a cloud session
+
+A Claude cloud session builds the package once it is set up as follows.
 
 - The network must allow `dl.google.com`.
 - `apt-get install openjdk-17-jdk-headless`; unpack the SDK command-line tools to `<sdk>/cmdline-tools/latest`, and

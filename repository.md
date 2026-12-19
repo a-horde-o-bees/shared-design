@@ -1,31 +1,47 @@
 # Repository
 
-## A repository's design is documented in three places
+## Where a repository's design is written
 
-`CLAUDE.md`, `DESIGN.md` and `README.md` each have one job.
+A repository's design is written in its `CLAUDE.md`, so every session has it loaded, and its `README.md` informs a
+reader.
 
-- **`CLAUDE.md` holds a `## Design` section**: the rules specific to this repository and the workflows every agent
-  must follow without skipping. It is the only place those are written.
-- **`DESIGN.md` is composed, never written.** It is the repository's own `## Design` section followed by the parts
-  of shared-design that apply to the repository, copied under their own headings. It says nothing of its own. A
-  reader sees everything that shapes the repository in one place without piecing it together from elsewhere. Its
-  first lines name what it was composed from:
+- **`## Design` holds the repository's own rules**: what is specific to it, the workflows every agent must follow
+  without skipping, and which kind of repository it is (see *Landing work*). It is the only place those are written.
+- **`## Shared design` holds what it has adopted from shared-design.** It names the commit of the last alignment
+  review, lists every adopted file or section, and holds whatever those sections say to copy in:
 
   ```markdown
-  # Design
+  ## Shared design
 
-  Composed from this repository's `CLAUDE.md` (## Design) and `a-horde-o-bees/shared-design` at commit `<sha>`.
-  Edit those, not this file.
+  Adopted from `a-horde-o-bees/shared-design` at commit `<sha>`, the last alignment review. Edit there, not here.
+
+  ### Adopted
+
+  - `universal.md`
+  - `release.md`: *Landing work*
+
+  ### Universal rules
+
+  ### Landing work
   ```
 
-  It is recomposed in the same change as any edit to `## Design` or any adoption, and whenever the repository is
-  reviewed against a newer shared-design.
+  A section is listed by its file and its top heading, never by a subheading: its *Applying* paragraph says what to
+  do with what is inside it. Text a section says to copy in is copied in full and unchanged, under the heading it
+  names.
 - **`README.md` informs a reader** about the thing itself: what it is, how to use it, how to run and change it. It
-  links to `DESIGN.md` for why it is built the way it is, rather than repeating it.
+  links to `CLAUDE.md` for why it is built the way it is, rather than repeating it.
 
-## A repository reviews its own alignment with shared-design
+## Adopting a section
 
-Changes to shared-design are never pushed into a repository. When a session works on a repository's design, it
-compares shared-design now with the commit named at the top of `DESIGN.md`, decides with the owner which changes to
-adopt, makes the repository match, and recomposes `DESIGN.md`. Where adopting a change would be wrong for the
-repository, that is a refinement for shared-design, raised with the owner.
+A section is adopted by doing what its *Applying* paragraph says and listing it under `### Adopted`. That paragraph
+says what is copied in, which settings or files are put in place, and whether the session or the owner does it. A
+section without one is listed only, and read in shared-design when the work touches it.
+
+## Alignment review
+
+Changes to shared-design are never pushed into a repository. When the owner asks for a review, or a session works on
+a repository's design, it compares shared-design now with the commit named in `## Shared design`. For each listed
+section it checks whether the heading still exists, what has changed since that commit, and whether the repository
+still does what the *Applying* paragraph says. It decides with the owner which changes to adopt, makes the repository
+match, and records the new commit. A listed heading that no longer exists is raised with the owner. Where adopting a
+change would be wrong for the repository, that is a refinement for shared-design, raised with the owner.
