@@ -23,21 +23,16 @@ published:
 npm ci && npm test && npm run build
 ```
 
-## Work lands by pull request, checked against the latest base
-
-Work happens on a branch. Before opening a pull request, the branch is brought up to the latest base and the checks
-run again on the final diff. Pull requests are squash-merged with their title and description as the commit message,
-and can merge only once the required check, where there is one, has passed on a branch that is up to date with its
-base; one that the base has moved past is updated and checked again. That message stays in the base's history, so the
-title and description describe the pull request as it is merged, not as it was opened: a push that changes what the
-pull request does rewrites both to match the whole diff, and whoever merges reads them against the final diff first.
+## Landing work
 
 Whatever is not yet what people use is an open pull request into `main`, and it reaches them when the owner confirms
-that pull request. A session pushes to its own branch freely and opens the pull request without being asked, as soon
-as there is something to review; it never merges it itself. Once the pull request can merge, the session says so and
-asks the owner to confirm, in words that name `main`, such as "Merge to `main`?". The owner confirms, or asks for more
-changes, which are pushed to the same pull request. The kind of repository decides only where that pull request comes
-from and what the owner can try before confirming.
+that pull request. A session opens it without being asked and never merges it itself, so the owner always reviews the
+same thing and confirms the same way; the kind of repository decides only where the pull request comes from and what
+the owner can try first.
+
+**Applying:** the session copies the one subsection of *No code*, *One version of the code* and *A dev and a prod
+version* that fits the repository, in full, into the repository's `CLAUDE.md` under `### Landing work` in
+`## Shared design`, and says which kind the repository is in `## Design`. *GitHub settings* says how it is applied.
 
 | Kind of repository | The pull request into `main` comes from | What the owner can try first |
 |---|---|---|
@@ -45,35 +40,66 @@ from and what the owner can try before confirming.
 | One version of the code | the session's branch | the branch's Preview, where there is one |
 | A dev and a prod version | `dev` | the test copy |
 
-### No code: into `main`, confirmed by the owner
+Pull requests are squash-merged with their title and description as the commit message. That message stays in the
+base's history, so the two describe the pull request as it is merged, not as it was opened.
 
-Merging changes only documents: nothing is built or deployed, so there is no check to wait for. The documents are
-what people and sessions go by, so a pull request never merges itself.
+### No code
 
-### One version of the code: into `main`, confirmed by the owner
+For a repository whose merges change only documents. Nothing is built or deployed, so there is no check to wait for.
 
-Merging into `main` is the release to the people using it, so a pull request never merges itself. Where the branch
-has a Preview (see *One Worker or two*), the owner tries it before confirming.
+1. Work happens on a branch, which the session pushes freely.
+2. As soon as there is something to review, the session brings the branch up to `main` and opens a pull request into
+   `main`, without being asked. Its title and description say what the whole diff does, and a push that changes that
+   rewrites both.
+3. The session never merges the pull request itself and never turns on auto-merge. It says the pull request can merge
+   and asks the owner: "Merge to `main`?"
+4. The owner confirms, or asks for more changes, which are pushed to the same pull request.
+5. Once the owner confirms, the session reads the title and description against the final diff and squash-merges.
 
-### A dev and a prod version: into `dev`, merging itself; `dev` into `main` confirmed by the owner
+### One version of the code
 
-`dev` deploys only the test copy, so a pull request into `dev` turns on auto-merge as it is opened and merges once
-checked. Auto-merge is never turned on for a pull request into `main`.
+For a repository where merging into `main` is the release to the people using it.
 
-When a change lands on `dev` and no pull request from `dev` into `main` is open, the session opens one. It holds
-everything on `dev` that `main` lacks, one commit per change, and the session says what it has gained each time it
-grows. It is merged with a merge commit once the owner confirms, which releases everything in it; a change to hold
-back is reverted on `dev` first. A fix merged straight to `main` is merged back into `dev` at once.
+1. Work happens on a branch, which the session pushes freely.
+2. As soon as there is something to review, the session brings the branch up to `main`, runs the checks on the final
+   diff and opens a pull request into `main`, without being asked. Its title and description say what the whole diff
+   does, and a push that changes that rewrites both.
+3. A failing check is fixed, never skipped. A branch that `main` has moved past is updated and checked again.
+4. The session never merges the pull request itself and never turns on auto-merge. Once the required check has passed
+   on a branch that is up to date with `main`, it says the pull request can merge and asks the owner: "Merge to
+   `main`?"
+5. The owner tries the branch's Preview, where there is one, then confirms or asks for more changes, which are pushed
+   to the same pull request.
+6. Once the owner confirms, the session reads the title and description against the final diff and squash-merges.
+
+### A dev and a prod version
+
+For a repository where `dev` deploys a test copy and `main` deploys what people use.
+
+1. Work happens on a branch, which the session pushes freely.
+2. The session brings the branch up to `dev`, runs the checks on the final diff, opens a pull request into `dev` and
+   turns on auto-merge for it as it is opened. It squash-merges itself once the required check has passed. A failing
+   check is fixed, never skipped.
+3. When a change lands on `dev` and no pull request from `dev` into `main` is open, the session opens one, without
+   being asked. It holds everything on `dev` that `main` lacks, one commit per change.
+4. The session never merges that pull request itself, and auto-merge is never turned on for a pull request into
+   `main`. Each time it grows, the session says what it has gained and asks the owner: "Merge to `main`?"
+5. The owner tries the test copy, then confirms or asks for more changes, which land on `dev` the same way. A change
+   to hold back is reverted on `dev` first.
+6. Once the owner confirms, the session merges it with a merge commit, which releases everything in it. A fix merged
+   straight to `main` is merged back into `dev` at once.
 
 ### GitHub settings
 
-They exist only in the dashboard, so the repository's README lists them and a check at session start warns when they
-differ.
+A repository's GitHub settings match its kind.
+
+**Applying:** the owner sets them in the dashboard, the only place they exist. The repository's README lists them,
+and the session reads them at session start and says where they differ.
 
 | Where | No code | One version of the code | A dev and a prod version |
 |---|---|---|---|
 | General → Default branch | `main` | `main` | `dev` |
-| General → Pull Requests | squash merging with the pull request title and description as the message; "Automatically delete head branches" on | the same | the same |
+| General → Pull Requests | squash merging only, with the pull request title and description as the message; "Automatically delete head branches" on | the same | the same, with merge commits also allowed |
 | General → Pull Requests, "Allow auto-merge" | off | off | on |
 | Rules → Rulesets, on the default branch | restrict deletions, block force pushes, require a pull request with zero approvals | the same, and require the CI check with "Require branches to be up to date before merging" | as one version, without requiring a pull request |
 | Rules → Rulesets, on `main` | (the default branch) | (the default branch) | restrict deletions, block force pushes, require a pull request with zero approvals and only merge commits, require the CI check |
