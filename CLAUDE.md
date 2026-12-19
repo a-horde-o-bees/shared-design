@@ -15,5 +15,6 @@
   follows it. What repositories do informs what is written here; it is not recorded here.
 - **Current or target state only.** No history and no wording that refers to an earlier state; git keeps that.
   Comparing a rule with its alternatives is fine.
-- **The owner confirms every change to an element** before it is committed. Anything unclear goes in
-  `open-questions.md`, never into an element.
+- **Anything unclear goes in `open-questions.md`**, never into an element.
+- **This repository has no code.** Changes land as *Work lands by pull request, checked against the latest base*
+  says for one: by pull request, merged once the owner confirms.
