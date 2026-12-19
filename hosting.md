@@ -29,7 +29,8 @@ about later pushes: the sign is a Worker whose only build is the first one.
 
 ## One Worker or two: decided by data kept per user on a server
 
-An app moves from one Worker to two when it gains server-side data per user.
+An app moves from one Worker to two when it gains server-side data per user. With one Worker there is one version
+of the code; the second Worker is what gives an app a dev and a prod version.
 
 ### No server-side data per user: one Worker
 
