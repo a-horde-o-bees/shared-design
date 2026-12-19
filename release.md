@@ -65,7 +65,8 @@ For a repository whose merges change only documents. Nothing is built or deploye
 3. The session never merges the pull request itself and never turns on auto-merge. It says the pull request can merge
    and asks the owner: "Merge to `main`?"
 4. The owner confirms, or asks for more changes, which are pushed to the same pull request.
-5. Once the owner confirms, the session reads the title and description against the final diff and squash-merges.
+5. Once the owner confirms, the session brings the branch up to `main` if `main` has moved, reads the title and
+   description against the final diff and squash-merges.
 
 ### One version of the code
 
@@ -117,6 +118,20 @@ and the session reads them at session start and says where they differ.
 
 Auto-merge needs a required check: with none, GitHub has nothing to wait for and merges at once. Rulesets name their
 branch rather than "default branch".
+
+A private repository is the exception: GitHub offers rulesets there only on a paid plan, so it has none and the steps
+above are all that protect `main`. If that stops being enough, GitHub Pro adds rulesets to private repositories.
+
+## Several sessions at once
+
+Several sessions work in one repository at once, each on its own branch and pull request.
+
+**Applying:** the session copies this section in full into the repository's `CLAUDE.md`, under
+`### Several sessions at once` in `## Shared design`.
+
+That is safe because a pull request merges only once it is up to date with its base. A session whose base has moved
+brings its branch up to it, rectifies whatever the other change broke or contradicts, and checks again. What it
+cannot rectify itself it raises with the owner.
 
 ## Checks around a merge
 

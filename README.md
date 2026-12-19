@@ -15,7 +15,7 @@ adopts the change or shows why the element needs refining.
 | [`platforms.md`](platforms.md) | Where an app is offered |
 | [`hosting.md`](hosting.md) | The Worker, Workers Builds, one Worker or two, preview variables, offline |
 | [`domains.md`](domains.md) | An app's address, how a Worker is reached, dev sites and search engines, earlier addresses, changing an address |
-| [`release.md`](release.md) | The deploying branch, build and tests, tests before a release, landing work, checks around a merge |
+| [`release.md`](release.md) | The deploying branch, build and tests, tests before a release, landing work, several sessions at once, checks around a merge |
 | [`android.md`](android.md) | The Play package around the web app |
 | [`ui.md`](ui.md) | Light and dark, the settings menu, number entry, screen readers |
 | [`privacy.md`](privacy.md) | What an app sends and stores |
