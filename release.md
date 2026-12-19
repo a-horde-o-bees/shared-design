@@ -32,16 +32,18 @@ base; one that the base has moved past is updated and checked again. That messag
 title and description describe the pull request as it is merged, not as it was opened: a push that changes what the
 pull request does rewrites both to match the whole diff, and whoever merges reads them against the final diff first.
 
-A session pushes to its own branch freely. Whether it may merge depends on what the merge changes for other people:
-it never changes what people use without the owner's confirmation. Where a merge waits on the owner, the session says
-so as soon as the pull request can merge and asks the owner to confirm it. The owner confirms, or asks for more
-changes first.
+Whatever is not yet what people use is an open pull request into `main`, and it reaches them when the owner confirms
+that pull request. A session pushes to its own branch freely and opens the pull request without being asked, as soon
+as there is something to review; it never merges it itself. Once the pull request can merge, the session says so and
+asks the owner to confirm, in words that name `main`, such as "Merge to `main`?". The owner confirms, or asks for more
+changes, which are pushed to the same pull request. The kind of repository decides only where that pull request comes
+from and what the owner can try before confirming.
 
-| Kind of repository | Its own branch | Test copy (`dev`) | What people use (`main`) |
-|---|---|---|---|
-| No code | pushes freely | none | asks once the pull request is open |
-| One version of the code | pushes freely | none | asks once the pull request can merge |
-| A dev and a prod version | pushes freely | merges itself once checked | asks once `dev` can merge into `main` |
+| Kind of repository | The pull request into `main` comes from | What the owner can try first |
+|---|---|---|
+| No code | the session's branch | nothing to run; the diff |
+| One version of the code | the session's branch | the branch's Preview, where there is one |
+| A dev and a prod version | `dev` | the test copy |
 
 ### No code: into `main`, confirmed by the owner
 
@@ -55,9 +57,13 @@ has a Preview (see *One Worker or two*), the owner tries it before confirming.
 
 ### A dev and a prod version: into `dev`, merging itself; `dev` into `main` confirmed by the owner
 
-`dev` deploys only the test copy, so a pull request into it turns on auto-merge as it is opened and merges once
-checked. `dev` is merged into `main` with a merge commit only once the owner confirms; a fix merged straight to
-`main` is merged back into `dev` at once.
+`dev` deploys only the test copy, so a pull request into `dev` turns on auto-merge as it is opened and merges once
+checked. Auto-merge is never turned on for a pull request into `main`.
+
+When a change lands on `dev` and no pull request from `dev` into `main` is open, the session opens one. It holds
+everything on `dev` that `main` lacks, one commit per change, and the session says what it has gained each time it
+grows. It is merged with a merge commit once the owner confirms, which releases everything in it; a change to hold
+back is reverted on `dev` first. A fix merged straight to `main` is merged back into `dev` at once.
 
 ### GitHub settings
 
