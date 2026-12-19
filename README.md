@@ -4,9 +4,9 @@ How A Horde O Bees builds things, written once as design elements that any repos
 
 Work in a repository shows what belongs here. Nothing here names a repository or reaches into one. A repository
 decides with the owner what it is meant to do, adopts the elements that fit, and records them in its own `CLAUDE.md`
-(see *Where a repository's design is written* in [`repository.md`](repository.md)). A change here is
-never pushed out: each repository reviews its alignment the next time it works on its design, and either adopts the
-change or shows why the element needs refining.
+(see *Where a repository's design is written* in [`repository.md`](repository.md)). A change here is never pushed
+out: each repository reviews its alignment when the owner asks or the next time it works on its design, and either
+adopts the change or shows why the element needs refining.
 
 | File | Elements |
 |---|---|

@@ -36,8 +36,8 @@ of the code; the second Worker is what gives an app a dev and a prod version.
 
 Named after the app. `main` deploys it, and every other branch gets its own Preview on the same Worker, at a stable
 `<branch>-<worker>.<subdomain>.workers.dev` that follows the branch's latest push, which the owner tries before
-merging. A preview cannot spoil anyone's data, because there is none on a server, so a second Worker would add
-nothing.
+confirming the merge. A preview cannot spoil anyone's data, because there is none on a server, so a second Worker
+would add nothing.
 
 Previews need three things. In `wrangler.toml`, `preview_urls = true` (see *How a Worker is reached*) and a
 `[previews]` block, which `npx wrangler preview` refuses to run without, even when it is empty:
