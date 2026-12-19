@@ -13,11 +13,11 @@ change or shows why the element needs refining.
 | [`universal.md`](universal.md) | What holds in every repository: asking about uncertainty |
 | [`repository.md`](repository.md) | How a repository documents its design |
 | [`platforms.md`](platforms.md) | Where an app is offered |
-| [`hosting.md`](hosting.md) | Cloudflare Workers, one Worker or two |
+| [`hosting.md`](hosting.md) | Cloudflare Workers, one Worker or two, offline |
 | [`domains.md`](domains.md) | An app's address, how a Worker is reached, dev sites and search engines, changing an address |
 | [`release.md`](release.md) | Build and tests, landing work by pull request and who merges it, checks around a merge |
 | [`android.md`](android.md) | The Play package around the web app |
-| [`ui.md`](ui.md) | Look, settings, motion, offline |
+| [`ui.md`](ui.md) | Light and dark, the settings menu, number entry, screen readers |
 | [`privacy.md`](privacy.md) | What an app sends and stores |
 | [`brand.md`](brand.md) | The brand, the developer site, personal details |
 | [`licensing.md`](licensing.md) | Licences and notices |

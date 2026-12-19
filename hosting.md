@@ -68,3 +68,12 @@ the Play app:
 ANDROID_PACKAGE = ""
 ANDROID_FINGERPRINTS = ""
 ```
+
+## Offline
+
+An app opens offline and shows a deploy on the next launch. A service worker saves the app on install. Opening the app
+asks the network first and waits up to three seconds before answering from the saved copy, so a deploy shows on the
+very next launch; everything else is answered from the saved copy and refreshed in the background. Answering the app
+from the saved copy first would open faster but show a deploy only on the second launch. Only `./` is saved for the
+app itself, never `./index.html`, which Cloudflare redirects, and a redirected response cannot answer a page
+navigation.
