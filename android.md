@@ -56,7 +56,7 @@ builds it from:
 
 ```toml
 [vars]
-ANDROID_PACKAGE = "io.github.ahordeobees.<appname>"
+ANDROID_PACKAGE = "com.ahordeobees.<appname>"
 ANDROID_FINGERPRINTS = "<Play app-signing SHA-256>,<upload key SHA-256>"
 ```
 
@@ -71,7 +71,8 @@ certificate with the live asset links and warns on a mismatch.
 
 The version in the app's About section is the Android package's.
 
-The build writes the version from `twa-manifest.json` into the About section, so there is one number to raise.
+The build writes the version from `twa-manifest.json` into the About section, so there is one number to raise. Where
+there is no build, a check compares the two.
 
 ## Package versions
 

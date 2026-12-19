@@ -11,13 +11,14 @@ people use (see *One Worker or two*).
 
 ## Build and tests
 
-Every code repository has a build step and tests.
+Every code repository has one command that runs all its checks, and a build step only where something is generated.
 
-**Applying:** the session adds the `build` and `test` scripts to `package.json`.
+**Applying:** the session adds the command, and the build where there is one. In a web app they are `npm test` and
+`npm run build`.
 
-The build turns the sources into what is deployed, so a repository with no build step of its own still has
-`npm run build`, writing its output to `dist/`, and `npm test`. The build is also where values that would otherwise be
-kept in step by hand are written in, such as the version shown in the app.
+The build turns the sources into what is deployed, writing its output to `dist/`. It is also where values that would
+otherwise be kept in step by hand are written in, such as the version shown in the app; a repository with no build
+keeps such values in step with a check instead.
 
 ## Tests before a release
 
@@ -26,13 +27,16 @@ Tests gate a release twice.
 **Applying:** the session adds the CI workflow; the owner enters the build command in Workers Builds and requires the
 CI job in the ruleset (see *GitHub settings*).
 
-CI runs the tests and the build on every push to every branch and on every pull request, as one job whose name is the
-required status check. The Cloudflare build command runs them again before deploying, so a failing branch is never
-published:
+CI runs the checks, and the build where there is one, on every push to every branch and on every pull request. Its
+last job passes only when every other job has, and its name is the one required status check, so adding a job never
+changes the ruleset. In a web app the Cloudflare build command runs the same steps as CI again before deploying, so
+a failing branch is never published:
 
 ```
 npm ci && npm test && npm run build
 ```
+
+A typecheck runs before the tests where the code has types, and the build is left out where there is none.
 
 ## Landing work
 
@@ -105,8 +109,8 @@ For a repository where `dev` deploys a test copy and `main` deploys what people 
 
 A repository's GitHub settings match its kind.
 
-**Applying:** the owner sets them in the dashboard, the only place they exist. The repository's README lists them,
-and the session reads them at session start and says where they differ.
+**Applying:** the owner sets them in the dashboard, the only place they can be changed. The session reads them through
+the GitHub API at session start and says where they differ.
 
 | Where | No code | One version of the code | A dev and a prod version |
 |---|---|---|---|
