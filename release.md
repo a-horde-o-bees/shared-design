@@ -28,7 +28,9 @@ npm ci && npm test && npm run build
 Work happens on a branch. Before opening a pull request, the branch is brought up to the latest base and the checks
 run again on the final diff. Pull requests are squash-merged with their title and description as the commit message,
 and can merge only once the required check has passed on a branch that is up to date with its base; one that the base
-has moved past is updated and checked again.
+has moved past is updated and checked again. That message stays in the base's history, so the title and description
+describe the pull request as it is merged, not as it was opened: a push that changes what the pull request does
+rewrites both to match the whole diff, and whoever merges reads them against the final diff first.
 
 ### One Worker: into `main`, merged by the owner after trying the Preview
 
