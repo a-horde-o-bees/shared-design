@@ -18,8 +18,7 @@
   its siblings, since a repository takes only one. A difference between repositories whose reason is not known yet
   goes in `open-questions.md` until it is.
 - **Lean and DRY.** Each fact is written once, in the element it belongs to, in as few words as carry it.
-- **Never point outward.** No element names a repository, an app or a file that lives only in one, and none lists who
-  follows it. What repositories do informs what is written here; it is not recorded here.
+- **No list of adopters.** No element names the repositories or apps that use it.
 - **Current or target state only.** No history and no wording that refers to an earlier state; git keeps that.
   Comparing a rule with its alternatives is fine.
 - **Anything unclear goes in `open-questions.md`**, never into an element.
