@@ -9,7 +9,6 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 - **A file covers one domain**, such as hosting or privacy, and is named for it in lowercase: `hosting.md`.
 - **It opens with `# <Domain>`** and a sentence saying what the file covers.
-- **It holds only sections.**
 - **`open-questions.md` holds no elements.** It holds what is unclear (see *General*).
 
 ### Sections
