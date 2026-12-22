@@ -1,7 +1,8 @@
 # shared-design
 
-This repository is how A Horde O Bees builds things: design rules, settings and recipes, each written as an element
-that any repository can adopt. A repository takes the elements that fit it and records them in its own `CLAUDE.md`.
+This repository is how A Horde O Bees builds things, written as elements that any repository can adopt: rules,
+settings and configuration, patterns, workflows, libraries and tools to use, and recipes of steps. A repository takes
+the elements that fit it and records them in its own `CLAUDE.md`.
 
 ## Design
 
@@ -14,6 +15,12 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 - **A section covers one subject** within its file's domain. Its heading names that subject in a few words. It opens
   with a sentence saying what the section covers.
+- **It holds what is adopted**, with why it is chosen where that is not obvious and its pitfalls.
+- **It can be split into subsections, and those into further subsections**, wherever its contents could be adopted in
+  different ways.
+- **Each way to adopt something is complete on its own.** Where there is more than one way, each is a subsection beside
+  its siblings that says when it fits and holds everything it needs, even what its siblings repeat, so a repository
+  takes that one subsection whole.
 
 ### General
 
@@ -33,11 +40,8 @@ Everything below is the earlier wording, kept until it is discussed and merged i
 
 ### Sections
 
-- **The reasoning, the exact configuration and the pitfalls follow**, where there are any.
 - **It stands alone.** It holds everything needed to follow it, and refers to another section only by its heading, in
   italics.
-- **It can have subsections**, for detail or for alternatives. Where there is more than one right way, each is a
-  subsection that says when it fits and is complete on its own.
 
 ### General
 
