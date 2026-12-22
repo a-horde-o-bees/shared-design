@@ -5,8 +5,6 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 ## Design
 
-This repository has no code: it holds only documents, so its changes land as *No code* under *Landing work* says.
-
 ### Files
 
 - **A file covers one subject**, such as hosting or privacy, and is named for it in lowercase: `hosting.md`.
