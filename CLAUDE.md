@@ -7,18 +7,16 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 ### Files
 
-- **A file covers one domain.**
-- **Files are merged or split by adoption.** Files that can only be adopted together are merged, and a part that can
-  be adopted on its own is split into its own file.
+- **A file covers one domain**, such as hosting or privacy.
 
 ### Sections
 
-- **A section covers one subject, adopted whole.**
-- **Sections are merged or split freely.** A part with a different subject is split out, and sections whose adoption
-  depends on each other are merged.
+- **A section covers one subject** within its file's domain.
 
 ### General
 
+- **Files and sections are merged or split freely.** What covers a different domain or subject is split out, and
+  what must be adopted together is merged.
 - **Nothing names the repositories or apps that use shared-design.**
 
 ## Shared design
