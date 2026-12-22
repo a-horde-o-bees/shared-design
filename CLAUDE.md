@@ -12,8 +12,7 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 ### Sections
 
-- **A section covers one subject** within its file's domain. Its heading names that subject in a few words, never the
-  rule itself.
+- **A section covers one subject** within its file's domain. Its heading names that subject in a few words.
 
 ### General
 
