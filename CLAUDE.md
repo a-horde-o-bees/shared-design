@@ -7,7 +7,29 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 ### Files
 
-- **A file covers one domain**, such as hosting or privacy, and is named for it in lowercase: `hosting.md`.
+- **A file covers one domain.**
+- **Files are merged or split by adoption.** Files that can only be adopted together are merged, and a part that can
+  be adopted on its own is split into its own file.
+
+### Sections
+
+- **A section covers one subject, adopted whole.**
+- **Sections are merged or split freely.** A part with a different subject is split out, and sections whose adoption
+  depends on each other are merged.
+
+### General
+
+- **Nothing names the repositories or apps that use shared-design.**
+
+## Shared design
+
+## Not yet discussed
+
+Everything below is the earlier wording, kept until it is discussed and merged in above or dropped.
+
+### Files
+
+- **A file is named for its domain in lowercase**: `hosting.md`.
 - **It opens with `# <Domain>`** and a sentence saying what the file covers.
 - **`open-questions.md` holds no elements.** It holds what is unclear (see *General*).
 
@@ -24,35 +46,32 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 ### General
 
-- **Grouping follows adoption.** Files or sections that can only be adopted together are merged into one, and a part
-  that can be adopted on its own is split out.
-- **Nothing names the repositories or apps that use shared-design.**
 - **Current or target state only.** No history and no wording that refers to an earlier state; git keeps that.
   Comparing a rule with its alternatives is fine.
 - **Anything unclear goes in `open-questions.md`**, never into an element. So does a difference between repositories
   whose reason is not known yet.
 
-## Shared design
+### Shared design
 
 Adopted from `a-horde-o-bees/shared-design` at commit `19e220a314ce15ee7f8e53ff17f954ecfd8d54b6`, the last alignment
 review. Edit there, not here.
 
-### Adopted
+#### Adopted
 
 - `universal.md`
 - `release.md`: *Landing work*
 
-### Universal rules
+#### Universal rules
 
-#### Uncertainty
+##### Uncertainty
 
 Uncertainty is asked about, never built on. What can be checked is checked. What only the owner can decide is asked,
 before anything is built on it. An assumption that must be made because it is not possible to pause and ask the owner
 is identified for the owner's review.
 
-### Landing work
+#### Landing work
 
-#### No code
+##### No code
 
 For a repository whose merges change only documents. Nothing is built or deployed, so there is no check to wait for.
 
