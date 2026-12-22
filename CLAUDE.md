@@ -12,7 +12,8 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 ### Sections
 
-- **A section covers one subject** within its file's domain. Its heading names that subject in a few words.
+- **A section covers one subject** within its file's domain. Its heading names that subject in a few words. It opens
+  with a sentence saying what the section covers.
 
 ### General
 
@@ -32,9 +33,7 @@ Everything below is the earlier wording, kept until it is discussed and merged i
 
 ### Sections
 
-- **A section is one design element**: one rule about one subject.
-- **Its first sentence states the rule.** The reasoning, the exact configuration and the pitfalls follow, where there
-  are any.
+- **The reasoning, the exact configuration and the pitfalls follow**, where there are any.
 - **It stands alone.** It holds everything needed to follow it, and refers to another section only by its heading, in
   italics.
 - **It can have subsections**, for detail or for alternatives. Where there is more than one right way, each is a
