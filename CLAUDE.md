@@ -1,27 +1,85 @@
-# Working in this repository
+# shared-design
+
+This repository is how A Horde O Bees builds things, written as elements that any repository can adopt: rules,
+settings and configuration, patterns, workflows, libraries and tools to use, and recipes of steps. A repository takes
+the elements that fit it and records them in its own `CLAUDE.md`.
 
 ## Design
 
-- **A design element is a section.** Its heading is a label naming the subject in a few words, never the rule
-  itself. The first sentence under it states the rule; the reasoning where it is not obvious, the exact configuration
-  where one is needed, and the pitfalls follow.
-- **Nest by what fits the information.** Group related sections under a parent at whatever depth reads best; no
-  heading level is reserved for a kind of content.
-- **A section stands alone.** It holds everything it needs and nothing else, and refers to another section only by
-  its heading.
-- **A section says how it is applied.** Where adopting a section takes more than recording its heading, a paragraph
-  starting `**Applying:**`, directly under the rule, says what: text to copy into the repository's `CLAUDE.md` and
-  under which heading, a setting or a file to put in place, and whether the session or the owner does it. A section
-  without one is recorded by its heading only.
-- **Alternatives are subsections.** Where there is more than one right way, the parent holds what every alternative
-  shares, and its *Applying* paragraph says how to choose. Each alternative says when it fits and makes sense without
-  its siblings, since a repository takes only one. A difference between repositories whose reason is not known yet
-  goes in `open-questions.md` until it is.
-- **Lean and DRY.** Each fact is written once, in the element it belongs to, in as few words as carry it.
-- **Never point outward.** No element names a repository, an app or a file that lives only in one, and none lists who
-  follows it. What repositories do informs what is written here; it is not recorded here.
+### Files
+
+- **A file covers one domain**, such as hosting or privacy. It is named for its domain in lowercase, with hyphens
+  between words (`shared-code.md`), and opens with `# <Domain>` and a sentence saying what the file covers.
+
+### Sections
+
+- **A section covers one subject** within its file's domain. Its heading names that subject in a few words. It opens
+  with a sentence saying what the section covers.
+- **It holds what is adopted**, with why it is chosen where that is not obvious and its pitfalls.
+- **It can be split into subsections, and those into further subsections**, wherever its contents could be adopted in
+  different ways.
+- **Each way to adopt something is complete on its own.** Where there is more than one way, each is a subsection beside
+  its siblings that says when it fits and holds everything it needs, even what its siblings repeat, so a repository
+  takes that one subsection whole.
+
+### General
+
+- **Files and sections are merged or split freely.** What covers a different domain or subject is split out, and
+  what must be adopted together is merged.
+- **Nothing names the repositories or apps that use shared-design.**
+
+## Shared design
+
+## Not yet discussed
+
+Everything below is the earlier wording, kept until it is discussed and merged in above or dropped.
+
+### Files
+
+- **`open-questions.md` holds no elements.** It holds what is unclear (see *General*).
+
+### Sections
+
+- **It stands alone.** It holds everything needed to follow it, and refers to another section only by its heading, in
+  italics.
+
+### General
+
 - **Current or target state only.** No history and no wording that refers to an earlier state; git keeps that.
   Comparing a rule with its alternatives is fine.
-- **Anything unclear goes in `open-questions.md`**, never into an element.
-- **This repository has no code.** Changes land as *No code* under *Landing work* says: by pull request, merged once
-  the owner confirms.
+- **Anything unclear goes in `open-questions.md`**, never into an element. So does a difference between repositories
+  whose reason is not known yet.
+
+### Shared design
+
+Adopted from `a-horde-o-bees/shared-design` at commit `19e220a314ce15ee7f8e53ff17f954ecfd8d54b6`, the last alignment
+review. Edit there, not here.
+
+#### Adopted
+
+- `universal.md`
+- `release.md`: *Landing work*
+
+#### Universal rules
+
+##### Uncertainty
+
+Uncertainty is asked about, never built on. What can be checked is checked. What only the owner can decide is asked,
+before anything is built on it. An assumption that must be made because it is not possible to pause and ask the owner
+is identified for the owner's review.
+
+#### Landing work
+
+##### No code
+
+For a repository whose merges change only documents. Nothing is built or deployed, so there is no check to wait for.
+
+1. Work happens on a branch, which the session pushes freely.
+2. As soon as there is something to review, the session brings the branch up to `main` and opens a pull request into
+   `main`, without being asked. Its title and description say what the whole diff does, and a push that changes that
+   rewrites both.
+3. The session never merges the pull request itself and never turns on auto-merge. It says the pull request can merge
+   and asks the owner: "Merge to `main`?"
+4. The owner confirms, or asks for more changes, which are pushed to the same pull request.
+5. Once the owner confirms, the session brings the branch up to `main` if `main` has moved, reads the title and
+   description against the final diff and squash-merges.
