@@ -1,9 +1,9 @@
 # Working in this repository
 
-## Design
-
 This repository is how A Horde O Bees builds things: design rules, settings and recipes, each written as an element
 that any repository can adopt. A repository takes the elements that fit it and records them in its own `CLAUDE.md`.
+
+## Design
 
 This repository has no code: it holds only documents, so its changes land as *No code* under *Landing work* says.
 
