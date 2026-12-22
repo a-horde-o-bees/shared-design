@@ -1,4 +1,4 @@
-# Working in this repository
+# shared-design
 
 This repository is how A Horde O Bees builds things: design rules, settings and recipes, each written as an element
 that any repository can adopt. A repository takes the elements that fit it and records them in its own `CLAUDE.md`.
