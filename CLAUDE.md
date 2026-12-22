@@ -7,7 +7,8 @@ that any repository can adopt. A repository takes the elements that fit it and r
 
 ### Files
 
-- **A file covers one domain**, such as hosting or privacy.
+- **A file covers one domain**, such as hosting or privacy. It is named for its domain in lowercase, with hyphens
+  between words (`shared-code.md`), and opens with `# <Domain>` and a sentence saying what the file covers.
 
 ### Sections
 
@@ -27,8 +28,6 @@ Everything below is the earlier wording, kept until it is discussed and merged i
 
 ### Files
 
-- **A file is named for its domain in lowercase**: `hosting.md`.
-- **It opens with `# <Domain>`** and a sentence saying what the file covers.
 - **`open-questions.md` holds no elements.** It holds what is unclear (see *General*).
 
 ### Sections
