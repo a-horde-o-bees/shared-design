@@ -29,6 +29,8 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 - **Files and sections are merged or split freely.** What covers a different domain or subject is split out, and
   what must be adopted together is merged.
 - **Nothing names the repositories or apps that use shared-design.**
+- **Current or target state only.** Nothing records history or refers to an earlier version; git keeps that.
+  Comparing one way with another is fine.
 
 ## Shared design
 
@@ -42,8 +44,6 @@ Everything below is the earlier wording, kept until it is discussed and merged i
 
 ### General
 
-- **Current or target state only.** No history and no wording that refers to an earlier state; git keeps that.
-  Comparing a rule with its alternatives is fine.
 - **Anything unclear goes in `open-questions.md`**, never into an element. So does a difference between repositories
   whose reason is not known yet.
 
