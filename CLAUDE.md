@@ -38,31 +38,25 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 
 ## Shared design
 
-## Not yet discussed
-
-Everything below is the earlier wording, kept until it is discussed and merged in above or dropped.
-
-### Shared design
-
 Adopted from `a-horde-o-bees/shared-design` at commit `19e220a314ce15ee7f8e53ff17f954ecfd8d54b6`, the last alignment
 review. Edit there, not here.
 
-#### Adopted
+### Adopted
 
 - `universal.md`
 - `release.md`: *Landing work*
 
-#### Universal rules
+### Universal rules
 
-##### Uncertainty
+#### Uncertainty
 
 Uncertainty is asked about, never built on. What can be checked is checked. What only the owner can decide is asked,
 before anything is built on it. An assumption that must be made because it is not possible to pause and ask the owner
 is identified for the owner's review.
 
-#### Landing work
+### Landing work
 
-##### No code
+#### No code
 
 For a repository whose merges change only documents. Nothing is built or deployed, so there is no check to wait for.
 
