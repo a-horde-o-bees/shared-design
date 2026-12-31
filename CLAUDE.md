@@ -8,7 +8,7 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 
 ### Files
 
-- **A file covers one domain**, such as hosting or privacy. It is named for its domain in lowercase, with hyphens
+- **An element file covers one domain**, such as hosting or privacy. It is named for its domain in lowercase, with hyphens
   between words (`shared-code.md`), and opens with `# <Domain>` and a sentence saying what the file covers.
 - **`open-questions.md` holds what is unclear.** Anything not yet decided goes there rather than into an element, and
   so does a difference between repositories whose reason is not known yet. An answered question becomes an element or
@@ -23,10 +23,10 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 - **It can be split into subsections, and those into further subsections**, wherever its contents could be adopted in
   different ways.
 - **Each way to adopt something is complete on its own.** Where there is more than one way, each is a subsection beside
-  its siblings that says when it fits and holds everything it needs, even what its siblings repeat, so a repository
+  its siblings that says when it fits and holds all of its own content, even what its siblings repeat, so a repository
   takes that one subsection whole.
 - **It names what else it uses.** A file kept in this repository, such as a script to copy, is named by its path.
-  Another section is named by its heading, in italics.
+  Another section, such as one it needs adopted first, is named by its heading, in italics.
 
 ### General
 
