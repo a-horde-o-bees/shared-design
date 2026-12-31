@@ -33,10 +33,10 @@ its `README.md` informs a reader. The session lays them out this way.
 
    ### Adopted
 
-   - `universal.md`
+   - `agent-collaboration.md`
    - `release.md`: *Landing work*, *No code*
 
-   ### Universal rules
+   ### Agent collaboration
 
    ### Landing work
    ```

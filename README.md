@@ -10,7 +10,7 @@ element needs refining.
 
 | File | Elements |
 |---|---|
-| [`universal.md`](universal.md) | What every repository copies in: uncertainty |
+| [`agent-collaboration.md`](agent-collaboration.md) | How the owner and agents work together: uncertainty |
 | [`adopting.md`](adopting.md) | Adopting a section, and a repository's `CLAUDE.md` |
 | [`platforms.md`](platforms.md) | Where an app is offered |
 | [`hosting.md`](hosting.md) | The Worker, Workers Builds, one Worker or two, preview variables, offline |

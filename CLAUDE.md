@@ -49,16 +49,16 @@ analysis. Edit there, not here.
 
 ### Adopted
 
-- `universal.md`
+- `agent-collaboration.md`
 - `release.md`: *Landing work*
 
-### Universal rules
+### Agent collaboration
 
 #### Uncertainty
 
-Uncertainty is asked about, never built on. What can be checked is checked. What only the owner can decide is asked,
-before anything is built on it. An assumption that must be made because it is not possible to pause and ask the owner
-is identified for the owner's review.
+How an agent handles what it is not sure of. Uncertainty is asked about, never built on. What can be checked is
+checked. What only the owner can decide is asked, before anything is built on it. An assumption that must be made
+because it is not possible to pause and ask the owner is identified for the owner's review.
 
 ### Landing work
 
