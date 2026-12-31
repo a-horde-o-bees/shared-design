@@ -1,8 +1,9 @@
 # shared-design
 
-This repository is how A Horde O Bees builds things, written as elements that any repository can adopt: rules,
-settings and configuration, patterns, workflows, libraries and tools to use, and recipes of steps. A repository takes
-the elements that fit it and records them in its own `CLAUDE.md`.
+This repository is how A Horde O Bees builds things, written as elements that anything can adopt: rules, settings and
+configuration, patterns, workflows, libraries and tools to use, and recipes of steps. An adopter, such as a repository,
+the rules on a Claude account or a document collection, takes the elements that fit it and records them where its own
+instructions live.
 
 ## Design
 
@@ -28,18 +29,23 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 - **It names what else it uses.** A file kept in this repository, such as a script to copy, is named by its path.
   Another section, such as one it needs adopted first, is named by its heading, in italics.
 
+### Skills
+
+- **Processes are skills in `.claude/skills/`.** A process that acts on shared-design or on an adopter, such as a gap
+  analysis, is a skill there, not an element.
+
 ### General
 
 - **Files and sections are merged or split freely.** What covers a different domain or subject is split out, and
   what must be adopted together is merged.
-- **Nothing names the repositories or apps that use shared-design.**
+- **Nothing names the adopters of shared-design.**
 - **Current or target state only.** Nothing records history or refers to an earlier version; git keeps that.
   Comparing one way with another is fine.
 
 ## Shared design
 
-Adopted from `a-horde-o-bees/shared-design` at commit `19e220a314ce15ee7f8e53ff17f954ecfd8d54b6`, the last alignment
-review. Edit there, not here.
+Adopted from `a-horde-o-bees/shared-design` at commit `19e220a314ce15ee7f8e53ff17f954ecfd8d54b6`, the last gap
+analysis. Edit there, not here.
 
 ### Adopted
 
