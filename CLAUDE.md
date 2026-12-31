@@ -21,6 +21,8 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 - **Each way to adopt something is complete on its own.** Where there is more than one way, each is a subsection beside
   its siblings that says when it fits and holds everything it needs, even what its siblings repeat, so a repository
   takes that one subsection whole.
+- **It stands alone.** A repository can adopt it without reading any other section. Where it mentions another, it
+  names that section by its heading, in italics.
 
 ### General
 
@@ -37,11 +39,6 @@ Everything below is the earlier wording, kept until it is discussed and merged i
 ### Files
 
 - **`open-questions.md` holds no elements.** It holds what is unclear (see *General*).
-
-### Sections
-
-- **It stands alone.** It holds everything needed to follow it, and refers to another section only by its heading, in
-  italics.
 
 ### General
 
