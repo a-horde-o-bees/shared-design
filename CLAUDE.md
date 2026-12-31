@@ -8,8 +8,8 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 
 ### Files
 
-- **An element file covers one domain**, such as hosting or privacy. It is named for its domain in lowercase, with hyphens
-  between words (`shared-code.md`), and opens with `# <Domain>` and a sentence saying what the file covers.
+- **An element file covers one domain**, such as hosting or privacy. It is named for its domain in lowercase, with
+  hyphens between words (`shared-code.md`), and opens with `# <Domain>` and a sentence saying what the file covers.
 - **`open-questions.md` holds what is unclear.** Anything not yet decided goes there rather than into an element, and
   so does a difference between repositories whose reason is not known yet. An answered question becomes an element or
   part of one.
