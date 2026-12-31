@@ -18,14 +18,15 @@ the elements that fit it and records them in its own `CLAUDE.md`.
 
 - **A section covers one subject** within its file's domain. Its heading names that subject in a few words. It opens
   with a sentence saying what the section covers.
-- **It holds what is adopted**, with why it is chosen where that is not obvious and its pitfalls.
+- **It holds what is adopted and how to adopt it**, with why it is chosen where that is not obvious and its pitfalls.
+  A file or a parent section can say once how all of its subsections are adopted.
 - **It can be split into subsections, and those into further subsections**, wherever its contents could be adopted in
   different ways.
 - **Each way to adopt something is complete on its own.** Where there is more than one way, each is a subsection beside
   its siblings that says when it fits and holds everything it needs, even what its siblings repeat, so a repository
   takes that one subsection whole.
-- **It stands alone.** A repository can adopt it without reading any other section. Where it mentions another, it
-  names that section by its heading, in italics.
+- **It names what else it uses.** A file kept in this repository, such as a script to copy, is named by its path.
+  Another section is named by its heading, in italics.
 
 ### General
 
