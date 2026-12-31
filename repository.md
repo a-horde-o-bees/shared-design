@@ -20,9 +20,13 @@ reader. The session lays them out this way.
 
 ## Adopting a section
 
-A section is adopted by doing what its *Applying* paragraph says and listing it under `### Adopted`. That paragraph
-says what is copied in, which settings or files are put in place, and whether the session or the owner does it. A
-section without one is listed only, and read in shared-design when the work touches it.
+A repository adopts a section by doing what the section, or the file or section around it, says to do. The session
+does it, and asks the owner for anything only the owner can do.
+
+`## Shared design` names the shared-design commit of the last alignment review and lists every adopted section by its
+file and heading, adding the heading of the one subsection taken where the section offers several. Text a section says
+to copy in goes below the list, in full and unchanged, under the heading the section names. A section with nothing to
+copy in is only listed, and read in shared-design when the work touches it.
 
 ```markdown
 ## Shared design
@@ -32,16 +36,12 @@ Adopted from `a-horde-o-bees/shared-design` at commit `<sha>`, the last alignmen
 ### Adopted
 
 - `universal.md`
-- `release.md`: *Landing work*
+- `release.md`: *Landing work*, *No code*
 
 ### Universal rules
 
 ### Landing work
 ```
-
-A section is listed by its file and its top heading, never by a subheading: its *Applying* paragraph says what to
-do with what is inside it. Text a section says to copy in is copied in full and unchanged, under the heading it
-names.
 
 ## Alignment review
 
